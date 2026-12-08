@@ -1,7 +1,6 @@
 import keyboard 
 
 
-
 class mouvement:
     def left(self):
 
