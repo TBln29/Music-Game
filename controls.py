@@ -1,29 +1,42 @@
-#importations
-import keyboard 
+# importations
 import pygame
-import time
 
-#base settings
+# base settings
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
 clock = pygame.time.Clock()
 
-#character settings
-character = pygame.Rect(400, 300, 50, 50)
+# character settings
+character = pygame.Rect(400, 500, 50, 50)
 character_speed = 5
+height = 0
+vel_y = 20
 
-#controls
-run=True
+# controls
+run = True
 while run:
-    try:  
-        key_pressed = pygame.key.get_pressed() 
-        character.x += (key_pressed[pygame.K_RIGHT] - key_pressed[pygame.K_LEFT]) * character_speed
-        if key_pressed[pygame.K_SPACE]:
-            character.y -= 1
-        elif character.y < 300:
-            character.y += 1
-    except:
-        break
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            run = False
+
+    key_pressed = pygame.key.get_pressed()
+    character.x += (key_pressed[pygame.K_RIGHT] - key_pressed[pygame.K_LEFT]) * character_speed
+
+    if key_pressed[pygame.K_SPACE]:
+        character.y -= vel_y 
+        vel_y -= 0.5
+    elif vel_y < 0:
+        vel_y = 20  
+        
+    elif character.y < 500:
+        character.y += character_speed
+        
     
+
+    screen.fill((0, 0, 0))
+    pygame.draw.rect(screen, (255, 255, 255), character)
+    pygame.display.update()
+    clock.tick(60)
+
 pygame.quit()
 exit()
