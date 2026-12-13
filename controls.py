@@ -9,8 +9,9 @@ clock = pygame.time.Clock()
 # character settings
 character = pygame.Rect(400, 500, 50, 50)
 character_speed = 5
-height = 0
-vel_y = 20
+vel_y = 10
+gravity = 0.5
+
 
 # controls
 run = True
@@ -23,13 +24,22 @@ while run:
     character.x += (key_pressed[pygame.K_RIGHT] - key_pressed[pygame.K_LEFT]) * character_speed
 
     if key_pressed[pygame.K_SPACE]:
+       character.y -= vel_y 
+       vel_y -= gravity
+
+    if character.y < 500 and not key_pressed[pygame.K_SPACE]:
         character.y -= vel_y 
-        vel_y -= 0.5
-    elif vel_y < 0:
-        vel_y = 20  
+        if vel_y > 0 :
+            vel_y -= gravity * 2
+        else :
+            vel_y -= gravity
+
+    if character.y >= 500:
+        character.y = 500
+        vel_y = 10
         
-    elif character.y < 500:
-        character.y += character_speed
+
+
         
     
 
