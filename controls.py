@@ -5,6 +5,9 @@ import pygame
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
 clock = pygame.time.Clock()
+screen.fill((255, 255, 255))
+
+
 
 # character settings
 character = pygame.Rect(400, 500, 50, 50)
@@ -39,12 +42,8 @@ while run:
         vel_y = 10
         
 
-
-        
-    
-
-    screen.fill((0, 0, 0))
-    pygame.draw.rect(screen, (255, 255, 255), character)
+    screen.fill((255, 255, 255))
+    pygame.draw.rect(screen, (0, 0, 0), character)
     pygame.display.update()
     clock.tick(60)
 
