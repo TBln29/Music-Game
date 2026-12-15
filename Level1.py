@@ -10,12 +10,33 @@ screen.fill((255, 255, 255))
 
 
 # character settings
-character = pygame.Rect(400, 500, 50, 50)
+character = pygame.Rect(400, 500, 10, 10)
+character_hitbox = pygame.Rect(character.x, character.y, 10, 10)
 character_speed = 5
-vel_y = 10
+vel_y = 0
 gravity = 0.5
+jumping = False
+on_ground = True
+
+#block settings
+background1 = [(650, 100, 50, 10), 
+               (600, 150, 50, 10), 
+                (550, 200, 50, 10), 
+                (500, 250, 50, 10), 
+                (450, 300, 50, 10), 
+                (400, 350, 50, 10), 
+                (350, 400, 50, 10), 
+                (300, 450, 50, 10),
+                (750, 50, 100, 10),#end block
+                (0, 510, 800, 100)]#floor block
+
+#functions
+def draw_blocks_background(background1):
+    for x, y, width, height in background1:
+            pygame.draw.rect(screen, (255, 0, 0), pygame.Rect(x, y, width, height))
 
 
+    
 # controls
 run = True
 while run:
@@ -27,28 +48,31 @@ while run:
     character.x += (key_pressed[pygame.K_RIGHT] - key_pressed[pygame.K_LEFT]) * character_speed
 
     if key_pressed[pygame.K_SPACE]:
-       character.y -= vel_y 
-       vel_y -= gravity
+       if jumping == False:
+            jumping = True
+            vel_y = 10
+       on_ground = False
 
-    if character.y < 500 and not key_pressed[pygame.K_SPACE]:
-        character.y -= vel_y 
-        if vel_y > 0 :
-            vel_y -= gravity * 2
-        else :
-            vel_y -= gravity
+    if on_ground==False:
+            jumping = True
+            character.y -= vel_y 
+            if vel_y > 0 and not key_pressed[pygame.K_SPACE]:
+                vel_y -= gravity * 2
+            else :
+                vel_y -= gravity
 
-    if character.y >= 500:
-        character.y = 500
-        vel_y = 10
-        
+    on_ground = False
+    for block in background1:
+        Block_rect = pygame.Rect(block)
+        if character.colliderect(Block_rect ):
+            character.y = Block_rect.y - character.h
+            jumping = False
+            on_ground = True
+            vel_y = 0
+
 
     screen.fill((255, 255, 255))
-    floor1 = pygame.Rect(0, 550, 800, 100)
-    pygame.draw.rect(screen, (0, 0, 0), floor1)
-    next_level1 = pygame.Rect(100, 400, 100, 10)
-    pygame.draw.rect(screen, (0, 0, 0), next_level1)
-    plat1 = pygame.Rect(300, 200, 100, 10)
-    pygame.draw.rect(screen, (0, 0, 0), plat1)
+    draw_blocks_background(background1)
     pygame.draw.rect(screen, (0, 0, 0), character)
     pygame.display.update()
     clock.tick(60)

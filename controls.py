@@ -10,7 +10,7 @@ screen.fill((255, 255, 255))
 
 
 # character settings
-character = pygame.Rect(400, 500, 50, 50)
+character = pygame.Rect(400, 500, 10, 10)
 character_speed = 5
 vel_y = 10
 gravity = 0.5
