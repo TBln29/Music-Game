@@ -27,8 +27,9 @@ background1 = [(650, 100, 50, 10),
                 (400, 350, 50, 10), 
                 (350, 400, 50, 10), 
                 (300, 450, 50, 10),
+                (0, 400, 30, 200),# Wall block
                 (750, 50, 100, 10),#end block
-                (0, 510, 800, 100)]#floor block
+                (0, 510, 800, 100),]#floor block
 
 #functions
 def draw_blocks_background(background1):
@@ -45,7 +46,14 @@ while run:
             run = False
 
     key_pressed = pygame.key.get_pressed()
-    character.x += (key_pressed[pygame.K_RIGHT] - key_pressed[pygame.K_LEFT]) * character_speed
+    vel_x = (key_pressed[pygame.K_RIGHT] - key_pressed[pygame.K_LEFT]) * character_speed
+    character.x += vel_x
+    for block in background1:
+            Block_rect = pygame.Rect(block)
+            if character.colliderect(Block_rect ) and vel_x >= 0:
+                 character.right = Block_rect.left
+            elif character.colliderect(Block_rect) and vel_x < 0:
+                 character.left = Block_rect.right
 
     if key_pressed[pygame.K_SPACE]:
        if jumping == False:
@@ -64,12 +72,14 @@ while run:
     on_ground = False
     for block in background1:
         Block_rect = pygame.Rect(block)
-        if character.colliderect(Block_rect ):
+        if character.colliderect(Block_rect ) and vel_y <= 0:
             character.y = Block_rect.y - character.h
             jumping = False
             on_ground = True
             vel_y = 0
-
+        elif character.colliderect(Block_rect) and vel_y > 0:
+            character.y = Block_rect.y + Block_rect.h
+            vel_y = 0    
 
     screen.fill((255, 255, 255))
     draw_blocks_background(background1)
